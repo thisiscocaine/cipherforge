@@ -1,0 +1,19 @@
+# Offline, throwaway challenge sandbox example.
+# This is NOT the production challenge orchestration service.
+# Keep the runner secret in the orchestrator, never in this container.
+services:
+  challenge-lab:
+    image: alpine:3.20
+    command: ["sh", "-c", "while true; do sleep 3600; done"]
+    user: "65532:65532"
+    read_only: true
+    network_mode: "none"
+    cap_drop: ["ALL"]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 256m
+    cpus: 0.50
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m
+    restart: "no"

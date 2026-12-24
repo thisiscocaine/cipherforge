@@ -1,0 +1,27 @@
+name: CipherForge validation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Check JavaScript syntax
+        run: |
+          node --check worker/src/index.js
+          for f in site/js/*.js; do node --check "$f"; done
+      - name: Run Worker API integration and contract tests
+        run: node --test tests/*.test.mjs
+      - name: Validate schema, seeded challenge hashes and static asset references
+        run: python3 tests/validate_project.py
+      - name: Instantiate bundled WASM sample
+        run: |
+          node --input-type=module -e "import fs from 'node:fs'; const b=fs.readFileSync('site/assets/starter.wasm'); const {instance}=await WebAssembly.instantiate(b,{}); if(instance.exports.add(12,30)!==42 || instance.exports.xor_key(42)!==112 || instance.exports.checksum3(1,2,3)!==28) process.exit(1); console.log('WASM sample PASS')"

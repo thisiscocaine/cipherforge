@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07111c">
+  <meta name="description" content="CipherForge — global cybersecurity CTF arena, labs, tournaments and team scoreboard.">
+  <title>CipherForge — Global Cyber Arena</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/config.js"></script>
+  <script defer src="/js/api.js"></script>
+  <script defer src="/js/app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">CF<span>_</span></span><span><b>CIPHERFORGE</b><small>GLOBAL CYBER ARENA</small></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#arena">Arena</a><a href="#events">Events</a><a href="#leaderboard">Leaderboard</a><a href="/wasm-lab.html">WASM Lab</a><a href="/vault.html">Private Vault</a>
+    </nav>
+    <div class="top-actions"><span id="apiStatus" class="status-pill"><i></i> API checking</span><button id="logoutBtn" class="btn btn-quiet hidden">Log out</button></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow"><span class="pulse-dot"></span> RESEARCH · COMPETE · BUILD</div>
+        <h1>Break the pattern.<br><em>Forge the skill.</em></h1>
+        <p>A serious training and competition arena for web exploitation, cryptography, reverse engineering, forensics and binary research.</p>
+        <div class="hero-cta"><a class="btn btn-primary" href="#arena">Enter the arena <span>↗</span></a><a class="btn btn-outline" href="/wasm-lab.html">Open WASM Lab</a></div>
+      </div>
+      <div class="hero-terminal" aria-label="Decorative terminal illustration"><div class="term-head"><span></span><span></span><span></span><label>cipherforge://arena</label><b>SECURE</b></div><div class="term-body"><p><i>01</i> <span class="term-green">$</span> initialize --platform cipherforge</p><p class="term-dim">[ok] cryptographic services ready</p><p class="term-dim">[ok] isolated lab interface ready</p><p><i>02</i> <span class="term-green">$</span> load competition --global</p><p class="term-blue">[ready] challenge engine online</p><p><i>03</i> <span class="term-green">$</span> <span class="cursor">_</span></p></div><div class="term-foot"><span>LOCAL LABS</span><span>SERVER-VERIFIED SCORING</span><span>● ONLINE</span></div></div>
+    </section>
+
+    <section class="metric-row" aria-label="Platform modules">
+      <div class="metric"><span class="metric-icon">⌘</span><div><b>12</b><small>RESEARCH DOMAINS</small></div></div>
+      <div class="metric"><span class="metric-icon">◈</span><div><b>Team-based</b><small>COMPETITION MODE</small></div></div>
+      <div class="metric"><span class="metric-icon">▣</span><div><b>Server-side</b><small>FLAG VALIDATION</small></div></div>
+      <div class="metric"><span class="metric-icon">⌁</span><div><b>WASM</b><small>BROWSER LABS</small></div></div>
+    </section>
+
+    <section id="authPanel" class="auth-layout panel-section">
+      <div class="section-intro"><div class="eyebrow">ACCESS CONTROL</div><h2>Join the <em>arena.</em></h2><p>Create an account to join a team, register for events and submit flags. Your account recovery code is shown only once—store it offline.</p><div class="notice notice-warn"><b>Security note</b><span>Use a unique password. CipherForge never asks you to share your password or recovery code with organizers.</span></div></div>
+      <div class="auth-card card">
+        <div class="tabs"><button class="tab active" data-auth-tab="login">Log in</button><button class="tab" data-auth-tab="register">Create account</button><button class="tab" data-auth-tab="recover">Recover</button></div>
+        <form id="loginForm" class="auth-form"><label>Handle<input name="handle" autocomplete="username" minlength="3" maxlength="20" required placeholder="your_handle"></label><label>Password<input name="password" type="password" autocomplete="current-password" minlength="15" required placeholder="15+ characters"></label><button class="btn btn-primary full" type="submit">Log in <span>→</span></button></form>
+        <form id="registerForm" class="auth-form hidden"><label>Handle<input name="handle" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_-]{3,20}" required placeholder="operator_01"></label><label>Password<input name="password" type="password" autocomplete="new-password" minlength="15" maxlength="128" required placeholder="Use a strong unique password (15+ characters)"></label><label class="checkline"><input name="terms" type="checkbox" required> I will use the labs only for authorized learning and competition.</label><button class="btn btn-primary full" type="submit">Create account <span>→</span></button></form>
+        <form id="recoverForm" class="auth-form hidden"><label>Handle<input name="handle" required placeholder="your_handle"></label><label>Recovery code<input name="recoveryCode" required placeholder="CF-REC-…"></label><label>New password<input name="newPassword" type="password" minlength="15" maxlength="128" required placeholder="15+ characters"></label><button class="btn btn-primary full" type="submit">Reset password <span>→</span></button></form>
+        <div id="authMessage" class="form-message" role="status"></div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="welcome-row"><div><div class="eyebrow">OPERATOR CONSOLE</div><h2>Welcome back, <em id="welcomeHandle">operator</em>.</h2><p class="muted">Your team, events and verified competition progress.</p></div><div class="user-chip"><span class="avatar" id="avatarInitial">C</span><span><b id="userHandle">operator</b><small id="userRole">COMPETITOR</small></span></div></div>
+      <div id="oneTimeRecovery" class="notice notice-warn hidden"><b>Save your account recovery code now</b><span id="recoveryCodeText"></span><button id="copyRecoveryBtn" class="btn btn-outline btn-small" type="button" style="align-self:flex-start;margin-top:8px">Copy recovery code</button></div>
+      <div class="stat-grid"><div class="stat-card"><small>TEAM POINTS</small><b id="statPoints">0</b><span>Across all events</span></div><div class="stat-card"><small>TEAM SOLVES</small><b id="statSolves">0</b><span>Verified submissions</span></div><div class="stat-card"><small>EVENTS PLAYED</small><b id="statEvents">0</b><span>Registered competitions</span></div><div class="stat-card"><small>TEAM MEMBERS</small><b id="statMembers">0</b><span id="statTeamName">No team yet</span></div></div>
+
+      <div class="content-grid">
+        <section class="card content-card" id="teamPanel"><div class="card-heading"><div><div class="eyebrow">SQUAD OPERATIONS</div><h3>Team management</h3></div><span class="tag">TEAM</span></div>
+          <div id="noTeamPanel"><p class="muted">Create a team or join an existing squad with its one-time invite code.</p><form id="createTeamForm" class="inline-form"><input name="name" minlength="3" maxlength="32" placeholder="New team name" required><button class="btn btn-primary" type="submit">Create</button></form><div class="split-line"><span>OR JOIN A TEAM</span></div><form id="joinTeamForm" class="inline-form"><input name="joinCode" placeholder="CF-JOIN-…" required><button class="btn btn-outline" type="submit">Join</button></form></div>
+          <div id="teamDetails" class="hidden"><div class="team-title"><div class="team-emblem">⌬</div><div><h4 id="teamName">Team</h4><small id="teamMeta">OWNER · 1 MEMBER</small></div></div><div id="memberList" class="member-list"></div><div class="team-actions"><button id="rotateCodeBtn" class="btn btn-outline btn-small">Rotate invite code</button><button id="leaveTeamBtn" class="btn btn-quiet btn-small">Leave team</button></div><form id="transferTeamForm" class="inline-form hidden"><input name="handle" placeholder="New owner handle" required><button class="btn btn-outline btn-small" type="submit">Transfer ownership</button></form><p class="hint-text">Invite codes are secrets. Share them privately; rotating a code invalidates the previous one.</p></div>
+          <div id="teamMessage" class="form-message" role="status"></div>
+        </section>
+        <section class="card content-card" id="events"><div class="card-heading"><div><div class="eyebrow">LIVE OPERATIONS</div><h3>CTF events</h3></div><span class="tag tag-green">OPEN ARENA</span></div><div id="eventsList" class="events-list"><div class="skeleton"></div><div class="skeleton"></div></div></section>
+      </div>
+
+      <section class="card wide-card" id="arena"><div class="card-heading"><div><div class="eyebrow">CHALLENGE WORKSPACE</div><h3 id="arenaTitle">Select an event</h3></div><span id="arenaStatus" class="tag">NO EVENT</span></div><div id="arenaEmpty" class="empty-state"><div class="empty-icon">⌁</div><b>Choose an event to load its challenges.</b><span>Register your team first. Challenge flags are verified server-side.</span></div><div id="challengeList" class="challenge-list"></div></section>
+
+      <div class="content-grid lower-grid">
+        <section class="card content-card" id="leaderboard"><div class="card-heading"><div><div class="eyebrow">GLOBAL RANKINGS</div><h3>Team leaderboard</h3></div><select id="leaderboardScope" class="select-mini"><option value="">All events</option></select></div><div class="table-wrap"><table><thead><tr><th>#</th><th>TEAM</th><th>POINTS</th><th>SOLVES</th></tr></thead><tbody id="leaderboardBody"><tr><td colspan="4" class="muted">Loading standings…</td></tr></tbody></table></div></section>
+        <section class="card content-card"><div class="card-heading"><div><div class="eyebrow">CREDENTIALS</div><h3>Certificates</h3></div><span class="tag">VERIFIABLE</span></div><div id="certificateList" class="certificate-list"><p class="muted">Certificates appear after an organizer issues event credentials.</p></div><div class="notice"><b>Credential policy</b><span>Competition certificates are signed and can be independently checked by their public verification URL.</span></div></section>
+      </div>
+      <div class="dashboard-footer"><span>Session is held in this browser tab. Log out to revoke it.</span><a href="/wasm-lab.html">Launch browser WASM lab ↗</a><a id="adminLink" class="hidden" href="/admin.html">Admin console ↗</a></div>
+    </section>
+
+    <section class="domains-section"><div class="eyebrow">RESEARCH TRACKS</div><h2>Train across the <em>attack surface.</em></h2><div class="domain-grid"><article><span>01 / WEB</span><b>Web Exploitation</b><small>Request logic · auth · browser boundaries</small></article><article><span>02 / PWN</span><b>Binary Exploitation</b><small>Memory safety · debugging · mitigations</small></article><article><span>03 / RE</span><b>Reverse Engineering</b><small>WASM · native formats · program analysis</small></article><article><span>04 / CRYPTO</span><b>Cryptography</b><small>Encoding · protocols · implementation flaws</small></article><article><span>05 / FORENSICS</span><b>Digital Forensics</b><small>Artifacts · timelines · packet analysis</small></article><article><span>06 / CLOUD</span><b>Cloud Security</b><small>IAM · containers · isolation controls</small></article></div></section>
+  </main>
+  <footer class="site-footer"><a class="brand brand-small" href="/"><span class="brand-mark">CF<span>_</span></span><span><b>CIPHERFORGE</b><small>BUILT FOR THE CURIOUS</small></span></a><span>© <span id="year"></span> CipherForge · Learn responsibly. Compete fairly.</span><a href="/vault.html">Private Vault</a><a href="/PRIVACY.html">Privacy</a><a href="/TERMS.html">Terms</a><a href="/SECURITY.html">Security & responsible use</a></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

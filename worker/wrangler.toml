@@ -1,0 +1,21 @@
+name = "cipherforge-api"
+main = "src/index.js"
+compatibility_date = "2026-12-20"
+workers_dev = false
+
+[vars]
+APP_NAME = "CipherForge"
+SESSION_TTL_HOURS = "12"
+# Set this to the exact deployed frontend custom-domain origin.
+ALLOWED_ORIGINS = "https://arena.example.com"
+# Admin access is granted only to immutable IDs listed in ADMIN_USER_IDS.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cipherforge-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[observability]
+enabled = true
+head_sampling_rate = 0.1
